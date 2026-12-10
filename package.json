@@ -1,0 +1,37 @@
+{
+  "name": "node-ts-auth-starter",
+  "version": "1.0.0",
+  "description": "Production-minded REST API starter: Express 5 + TypeScript, JWT auth with revocation, rate-limited login, MariaDB, tests with enforced coverage, Docker and GitHub Actions.",
+  "license": "MIT",
+  "author": "Morino Samjaya",
+  "type": "module",
+  "main": "dist/src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/src/server.js",
+    "db:migrate": "node dist/src/db/migrate.js",
+    "test": "tsc -p tsconfig.json && node --enable-source-maps --test \"dist/tests/**/*.test.js\"",
+    "test:coverage": "tsc -p tsconfig.json && node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-include=\"dist/src/**\" --test-coverage-exclude=\"dist/src/server.js\" --test-coverage-exclude=\"dist/src/db/migrate.js\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"dist/tests/**/*.test.js\"",
+    "test:ci": "tsc -p tsconfig.json && node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-include=\"dist/src/**\" --test-coverage-exclude=\"dist/src/server.js\" --test-coverage-exclude=\"dist/src/db/migrate.js\" --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"dist/tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^8.3.1",
+    "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.5"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  }
+}
